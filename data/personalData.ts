@@ -72,8 +72,8 @@ export interface Project {
 export const personalData: PersonalData = {
   name: "Lochana Kavindu Dahanayake",
   title: "Student | Developer | Tinkerer",
-  bio: "Building web apps and useful little tools, with a side interest in AI and cyber security.",
-  introduction: "Software engineering undergraduate at SLIIT, Sri Lanka. Most of the time, it's about exploring creative ideas, building fun little projects, or making useful tools that make everyday life a bit easier. The work usually spans the full stack, with AI and cyber security explored alongside it. Prefers things organised, well thought out and done properly, and is always keen to learn something new, especially through hands-on work and from people with more experience.",
+  bio: "Turning ideas into well-structured full-stack applications, built properly from start to finish.",
+  introduction: "Software engineering undergraduate at SLIIT, Sri Lanka. Most of the time, it's about exploring creative or fun little ideas and turning them into working projects, or making tools that make everyday life a bit easier. The work usually spans the full stack, with AI or security projects on the side sometimes. Prefers things organised, well thought out and done properly, and is always keen to learn something new, especially through hands-on work and from people with more experience.",
   aboutFacts: [
     { label: "Studying at", value: "Sri Lanka Institute of Information Technology (SLIIT)" },
     { label: "Specializing in", value: "BSc (Hons) in Software Engineering" },

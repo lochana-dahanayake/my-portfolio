@@ -170,6 +170,9 @@ against `SECTION_IDS`.
   job-seeking lines anywhere, and the hero keeps "Student · Developer · Tinkerer".
   The About paragraph is neutral (no I/me), names no specific projects, and keeps
   the owner's own "exploring creative ideas, building fun little projects…" line.
+  **AI / cyber security gets one plain mention, in the About paragraph only.**
+  He has done a few such projects but isn't specialised in them; repeating it in
+  the hero, section intros, metadata or a dedicated card read as overclaiming.
   `public/Lochana_Dahanayake_CV.pdf` (hero + contact "Download CV") is the
   **no-phone-number** export of his CV; when replacing it, use that variant again.
   Both buttons open it in a new tab (owner's call) rather than forcing a download,

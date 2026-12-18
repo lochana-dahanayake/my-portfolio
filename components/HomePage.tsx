@@ -111,8 +111,8 @@ export default function HomePage({ github }: { github: GitHubStats }) {
           <div className="mb-8">
             <SectionHeading title="Projects" />
             <p className="t-lead">
-              Full-stack web apps, group projects from university modules, and a few AI and
-              security experiments. Open a project for what it does, its source code, and a
+              Full-stack web apps, group projects from university modules, and a few smaller
+              experiments. Open a project for what it does, its source code, and a
               walkthrough or live demo where there is one.
             </p>
           </div>

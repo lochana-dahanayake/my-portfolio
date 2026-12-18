@@ -123,8 +123,7 @@ export function PersonalSections({ data }: ScrollRevealSectionProps) {
             variants={fadeUp}
             transition={{ duration: 0.6 }}
           >
-            Outside of class I build small tools of my own, try out ideas in AI and security,
-            and draw.
+            Outside of class I build small tools of my own and draw.
           </motion.p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -134,11 +133,10 @@ export function PersonalSections({ data }: ScrollRevealSectionProps) {
                 value:
                   'Most of my free time goes into small tools of my own. Some solve a problem I actually had, like the CourseWeb notifications filter; others are ideas I wanted to see working. I start with a rough version and refine it once it does something useful.',
               },
-              {
-                label: 'AI and security',
-                value:
-                  'I take on small AI and cyber security projects to understand how these systems work from the inside, rather than to specialise in them yet. Phish-Hawk and the car brand detection API both started this way.',
-              },
+              /* An "AI and security" card used to sit here. Removed at the
+                 owner's request: he has done a few such projects but isn't
+                 specialised in them, so the site mentions it once, plainly, in
+                 the About paragraph and nowhere else. */
             ].map((item, index) => (
               <motion.div
                 key={item.label}
@@ -155,7 +153,7 @@ export function PersonalSections({ data }: ScrollRevealSectionProps) {
             ))}
 
             <motion.div
-              className="card card-glass p-5 sm:col-span-2 sm:p-6"
+              className="card card-glass p-5 sm:p-6"
               initial="hidden"
               whileInView="visible"
               viewport={viewport}
