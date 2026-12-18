@@ -63,12 +63,11 @@ export default function Hero({ data }: HeroProps) {
           ))}
         </motion.div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <motion.p {...fadeIn(0.82)} className="t-lead-hero max-w-2xl">
-            {data.bio}
-          </motion.p>
-
-          <motion.div {...fadeIn(0.94)} className="flex flex-wrap items-center gap-3 lg:justify-end">
+        {/* No intro line under the name: several versions were tried and the
+            owner preferred none (2026-12). The traits say who, About says the
+            rest, so the buttons follow the traits directly. */}
+        <div className="mt-10">
+          <motion.div {...fadeIn(0.82)} className="flex flex-wrap items-center gap-3">
             <a
               href="#projects"
               className="btn btn-primary btn-arrow group"

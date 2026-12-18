@@ -58,7 +58,7 @@ size + weight + leading + tracking + measure together:
 | `.t-wordmark` | 20px | serif italic | nav wordmark only |
 | `.t-h3` | 20px | grotesk 600 | card titles, modal title |
 | `.t-h4` | 18px | grotesk 600 | component titles |
-| `.t-lead-hero` | 20px | grotesk 500 | the hero intro and the About paragraph (borrows `--text-h3`) |
+| `.t-lead-hero` | 20px | grotesk 500 | the About paragraph (borrows `--text-h3`; the hero intro line it was made for was removed 2026-12) |
 | `.t-lead` | 18px | grotesk 500 | section intro paragraphs |
 | `.body-text` | 16px | grotesk 500 | all body copy |
 | `.btn` / `.t-btn` | 15px | grotesk 600 | every button/link label, sentence case |
