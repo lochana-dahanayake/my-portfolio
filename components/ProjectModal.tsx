@@ -152,8 +152,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-1">
-            {hasMultipleRepos ? (
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            {/* A private repo 404s for visitors, which reads as a broken link, so
+                say so plainly instead of linking to it. */}
+            {project.privateRepo ? (
+              <p className="t-meta">Source code is private.</p>
+            ) : hasMultipleRepos ? (
               <div className="relative" ref={repoMenuRef}>
                 <button
                   type="button"

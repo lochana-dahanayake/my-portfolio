@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-export const SECTION_IDS = ['home', 'about', 'education', 'sports', 'hobbies', 'projects', 'connect'];
+export const SECTION_IDS = ['home', 'about', 'education', 'projects', 'sports', 'hobbies', 'connect'];
 
 export function useActiveSection() {
   const [active, setActive] = useState('home');

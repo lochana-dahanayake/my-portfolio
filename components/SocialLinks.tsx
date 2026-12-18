@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Github, Linkedin, Twitter, Instagram, Mail, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Twitter, Instagram, Mail, ExternalLink, Download } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 
 interface SocialLink {
@@ -13,6 +13,7 @@ interface SocialLink {
 
 interface SocialLinksProps {
   links: SocialLink[];
+  cvUrl?: string;
 }
 
 const iconMap: Record<string, any> = {
@@ -23,7 +24,7 @@ const iconMap: Record<string, any> = {
   mail: Mail,
 };
 
-export default function SocialLinks({ links }: SocialLinksProps) {
+export default function SocialLinks({ links, cvUrl }: SocialLinksProps) {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
@@ -57,11 +58,11 @@ export default function SocialLinks({ links }: SocialLinksProps) {
       className="snap-section relative flex min-h-screen flex-col justify-center px-6 py-20 sm:px-8 lg:px-10"
     >
       <div className="mx-auto w-full max-w-5xl" ref={ref}>
-        <SectionHeading title="Say hello" />
+        <SectionHeading title="Contact" />
 
         <p className="t-lead mb-7">
-          Have a project in mind, a question, or just want to connect? Reach out through any of
-          these.
+          For work, collaborations or questions, email is the quickest way to get in touch.
+          Also on LinkedIn and GitHub.
         </p>
 
         <motion.div
@@ -88,6 +89,18 @@ export default function SocialLinks({ links }: SocialLinksProps) {
               </motion.a>
             );
           })}
+          {cvUrl && (
+            <motion.a
+              href={cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variants={itemVariants}
+              className="btn btn-primary group"
+            >
+              <Download size={18} strokeWidth={2} />
+              <span>Download CV</span>
+            </motion.a>
+          )}
         </motion.div>
 
         <motion.p

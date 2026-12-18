@@ -1,7 +1,8 @@
 # Personal portfolio — Lochana Dahanayake
 
 Next.js 14 App Router + TypeScript + Tailwind, deployed on Vercel. One scrolling
-page (`app/page.tsx`) with seven full-screen sections, plus `/gallery` and
+page (`components/HomePage.tsx`, a client component; `app/page.tsx` is a thin
+server wrapper that fetches GitHub stats) with seven full-screen sections, plus `/gallery` and
 `/projects/[id]` routes. All content lives in `data/personalData.ts` — no CMS.
 
 ## Swapping the theme
@@ -53,10 +54,11 @@ size + weight + leading + tracking + measure together:
 |---|---|---|---|
 | `.t-display` | clamp 36→72px | serif | hero name only |
 | `.t-h2` | clamp 28→38px | serif | section + page titles |
+| `.t-stat` | clamp 28→38px | serif, tabular | About stat-strip figures (borrows `--text-h2`) |
 | `.t-wordmark` | 20px | serif italic | nav wordmark only |
 | `.t-h3` | 20px | grotesk 600 | card titles, modal title |
 | `.t-h4` | 18px | grotesk 600 | component titles |
-| `.t-lead-hero` | 20px | grotesk 500 | the hero intro only (borrows `--text-h3`) |
+| `.t-lead-hero` | 20px | grotesk 500 | the hero intro and the About paragraph (borrows `--text-h3`) |
 | `.t-lead` | 18px | grotesk 500 | section intro paragraphs |
 | `.body-text` | 16px | grotesk 500 | all body copy |
 | `.btn` / `.t-btn` | 15px | grotesk 600 | every button/link label, sentence case |
@@ -155,6 +157,23 @@ Don't reintroduce per-section numbering without also auditing that it stays true
 against `SECTION_IDS`.
 
 ## Structure worth knowing before editing
+
+- **This is the professional version** (2026-12, for internship applications).
+  A casual copy from before that pass lives in `D:\Doc\Other Projects\Personal web(old)`
+  and shares this repo's git remote. Section order is Home → About → Education →
+  Projects → Sports → Interests (`hobbies`, heading "Beyond coursework") → Contact:
+  the personal sections sit *below* Projects on purpose so they don't lead.
+  `ScrollRevealSection.tsx` exports `EducationSection` and `PersonalSections`
+  separately for that reason. Headings are plain nouns ("About", "Education",
+  "Projects", "Contact"); the owner chose not to show his GPA and not to use a
+  photo (doesn't fit the aesthetic). Not a CV: no "open to internships" or
+  job-seeking lines anywhere, and the hero keeps "Student · Developer · Tinkerer".
+  The About paragraph is neutral (no I/me), names no specific projects, and keeps
+  the owner's own "exploring creative ideas, building fun little projects…" line.
+  `public/Lochana_Dahanayake_CV.pdf` (hero + contact "Download CV") is the
+  **no-phone-number** export of his CV; when replacing it, use that variant again.
+  Both buttons open it in a new tab (owner's call) rather than forcing a download,
+  so the file name is what a visitor saves it as — keep it descriptive.
 
 - **Section ids** are fixed in `hooks/useActiveSection.ts` (`SECTION_IDS`).
   `components/SectionNav.tsx` (right-rail dots) and `components/Navigation.tsx`
@@ -336,7 +355,20 @@ against `SECTION_IDS`.
 - **`components/CharacterReveal.tsx`** is the reusable per-character type reveal
   (used for the hero name) — framer-motion stagger, no gsap dependency. Respects
   `prefers-reduced-motion` by rendering the plain text with no animation.
-- **Project cards** (`ProjectCard` in `app/page.tsx`) grid up to `xl:grid-cols-4` —
+- **The About section's GitHub strip is live.** `lib/github.ts` reads the owner's
+  own profile cards (SVGs that `scripts/build-cards.mjs` in his
+  `lochana-dahanayake/lochana-dahanayake` repo regenerates every 5 hours) and
+  parses their `<text>` nodes for public repos, all-time contributions (the
+  stats card's "All time" block — labelled just "Contributions" on the site, no
+  time period, owner's call) and the language shares. That way the numbers match his GitHub profile exactly,
+  including its language method, with no token and no API rate limit.
+  `app/page.tsx` revalidates every 6 hours (ISR), so visitors never call GitHub.
+  Any fetch or parse failure (e.g. the card layout changes) falls back to
+  `GITHUB_SNAPSHOT` as a whole — never a partial number. If the cards change
+  format, fix the parser rather than hardcoding figures. Check the result with
+  `node --experimental-strip-types` importing `lib/github.ts`:
+  `live: true` means it parsed.
+- **Project cards** (`ProjectCard` in `components/HomePage.tsx`) grid up to `xl:grid-cols-4` —
   deliberately smaller than a 3-column layout so more of "Things I've built" is
   visible at once. Each card carries a bundle of hover cues (spring lift via
   `whileHover`, an icon rotate + accent-color swap, a CSS-only diagonal light

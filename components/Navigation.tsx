@@ -10,9 +10,9 @@ const sideMenuItems = [
   { name: 'Home', href: '#home', id: 'home' },
   { name: 'About', href: '#about', id: 'about' },
   { name: 'Education', href: '#education', id: 'education' },
-  { name: 'Sports', href: '#sports', id: 'sports' },
-  { name: 'Hobbies', href: '#hobbies', id: 'hobbies' },
   { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Sports', href: '#sports', id: 'sports' },
+  { name: 'Interests', href: '#hobbies', id: 'hobbies' },
   { name: 'Contact', href: '#connect', id: 'connect' },
   { name: 'Gallery', href: '/gallery', id: null },
 ];

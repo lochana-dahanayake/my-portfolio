@@ -184,6 +184,18 @@ img { display: block; max-width: 100%; }
     font-weight: 400;
   }
 
+  /* Stat figure (About strip). Not a new size: it borrows --text-h2, so the
+     serif stays at 28px and up. Lining tabular figures so the numbers sit on
+     one baseline across tiles. */
+  .t-stat {
+    font-family: var(--font-heading), system-ui, serif;
+    font-size: var(--text-h2);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
   /* Wordmark — the one place the serif appears small. A two-word known name is
      recognised as a shape, not read, so legibility rules do not bind here. */
   .t-wordmark {
@@ -224,7 +236,8 @@ img { display: block; max-width: 100%; }
   /* The page's opening sentence, one step above a section intro. No new size —
      it borrows --text-h3 (20px). It exists because the hero jumped straight
      from the display to 18px with nothing in between, which is what made the
-     supporting copy read as undersized next to the name. */
+     supporting copy read as undersized next to the name. Also used for the About
+     paragraph, which is that section's only prose and read as lost at 18px. */
   .t-lead-hero {
     font-size: var(--text-h3);
     line-height: 1.55;

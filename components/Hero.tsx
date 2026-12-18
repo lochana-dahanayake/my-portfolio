@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, Download } from 'lucide-react';
 import { PersonalData } from '@/data/personalData';
 import CharacterReveal from '@/components/CharacterReveal';
 
@@ -79,13 +79,15 @@ export default function Hero({ data }: HeroProps) {
               See the work
             </a>
             <a
-              href="#connect"
+              href={data.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline btn-arrow group"
             >
               <span className="btn-disc" aria-hidden>
-                <ArrowUpRight size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <Download size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-y-0.5" />
               </span>
-              Get in touch
+              Download CV
             </a>
           </motion.div>
         </div>

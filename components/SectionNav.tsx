@@ -6,9 +6,9 @@ const sections = [
   { id: SECTION_IDS[0], label: 'Home' },
   { id: SECTION_IDS[1], label: 'About' },
   { id: SECTION_IDS[2], label: 'Education' },
-  { id: SECTION_IDS[3], label: 'Sports' },
-  { id: SECTION_IDS[4], label: 'Hobbies' },
-  { id: SECTION_IDS[5], label: 'Projects' },
+  { id: SECTION_IDS[3], label: 'Projects' },
+  { id: SECTION_IDS[4], label: 'Sports' },
+  { id: SECTION_IDS[5], label: 'Interests' },
   { id: SECTION_IDS[6], label: 'Contact' },
 ];
 

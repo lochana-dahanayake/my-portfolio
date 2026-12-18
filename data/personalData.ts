@@ -5,6 +5,10 @@ export interface PersonalData {
   title: string;
   bio: string;
   introduction: string;
+  /** Short label/value facts shown beside the About paragraph. */
+  aboutFacts: { label: string; value: string }[];
+  /** Public CV. Must be the copy without the phone number — this file is public. */
+  cvUrl: string;
   education: {
     school: string;
     degree: string;
@@ -58,6 +62,8 @@ export interface Project {
   icon: IconType;
   githubUrl: string;
   additionalGithubUrls?: string[];
+  /** The repo is private, so it 404s for visitors: the modal says so instead of linking. */
+  privateRepo?: boolean;
   /** The deployed app, when there is one. */
   liveUrl?: string;
   media: ProjectMedia[];
@@ -66,8 +72,14 @@ export interface Project {
 export const personalData: PersonalData = {
   name: "Lochana Kavindu Dahanayake",
   title: "Student | Developer | Tinkerer",
-  bio: "Exploring software engineering, building practical solutions, and continuously improving through every project.",
-  introduction: "Technology, music, and sports are a few things that always find their way into my world. Most of the time, it's about exploring creative ideas, building fun little projects, or making useful tools that make everyday life a bit easier. A bit of a perfectionist who likes things organized, well thought out, and done properly. Always curious to learn something new, especially through hands-on projects and learning from others. And through all of this, one thing stays constant: music in the background, no matter what's going on.",
+  bio: "Building web apps and useful little tools, with a side interest in AI and cyber security.",
+  introduction: "Software engineering undergraduate at SLIIT, Sri Lanka. Most of the time, it's about exploring creative ideas, building fun little projects, or making useful tools that make everyday life a bit easier. The work usually spans the full stack, with AI and cyber security explored alongside it. Prefers things organised, well thought out and done properly, and is always keen to learn something new, especially through hands-on work and from people with more experience.",
+  aboutFacts: [
+    { label: "Studying at", value: "Sri Lanka Institute of Information Technology (SLIIT)" },
+    { label: "Specializing in", value: "BSc (Hons) in Software Engineering" },
+    { label: "Dean's List", value: "Y2S2 and Y3S1" },
+  ],
+  cvUrl: "/Lochana_Dahanayake_CV.pdf",
   education: [
     {
       school: "D.S. Senanayake College",
@@ -75,14 +87,14 @@ export const personalData: PersonalData = {
       period: "2022",
       location: "Colombo 7, Sri Lanka",
       stream: "Commerce Stream",
-      description: "Completed Advanced Level examinations in Commerce stream. This curriculum provided a strong foundation for my higher education and offered valuable insights into business and economic environments."
+      description: "Completed the Advanced Level examinations in the Commerce stream, which gave me a grounding in business and economics before I moved into software."
     },
     {
       school: "SLIIT (Sri Lanka Institute of Information Technology)",
-      degree: "BSc (Hons) in Information Technology, Specialising in Software Engineering",
+      degree: "BSc (Hons) in Information Technology, Specializing in Software Engineering",
       period: "2024 - Present",
       location: "Sri Lanka",
-      description: "Currently pursuing a BSc (Hons) in Information Technology, Specialising in Software Engineering, applying academic knowledge to solve real-world problems through hands-on project work.",
+      description: "Third-year undergraduate. Coursework so far has covered data structures and algorithms, object-oriented programming, databases, operating systems, AI and machine learning, and web and mobile development, alongside several team projects, some of which are listed below.",
       resultsPdf: "/results.pdf"
     }
   ],
@@ -91,18 +103,18 @@ export const personalData: PersonalData = {
       name: "Swimming",
       achievements: "Competed at school sports meets and at the national level, representing my school in All Sri Lanka Inter-School Tournaments — two years of consistent training and preparation.",
       duration: "2 years",
-      years: "2014 - 2015"
+      years: "2013 - 2014"
     },
     {
       name: "Cricket",
       achievements: "Played for the Under-13 A team and Under-15 C Team over a five-year period. Participating in numerous school cricket tournaments was a great experience in learning about teamwork, sportsmanship and sports skills.",
       duration: "5 years",
-      years: "2015 - 2019"
+      years: "2014 - 2019"
     }
   ],
   art: {
     mediums: ["Pencil Arts", "Pastels"],
-    achievements: "My passion for art, expressed through working with pencil and pastels, has led to winning titles in several art competitions throughout my school career."
+    achievements: "I draw in pencil and pastels, and won several art competitions at school."
   },
   clubs: [],
   socialLinks: [
@@ -217,8 +229,8 @@ export const projectsData: Project[] = [
   {
     id: 1,
     title: "Chapterly E-commerce Bookstore",
-    description: "Chapterly Bookstore was my first real shot at building a full-stack app on my own. It’s basically an online bookstore where you can browse, add items to a cart, and check out. Since I was still learning and didn't know much about databases, I didn't use a real one—I just saved data in memory or files. That made it pretty limited, but it helped me understand how to connect the frontend to the backend and manage user actions.",
-    tags: ["Java", "Spring Boot", "Thymeleaf", "MySQL", "Maven"],
+    description: "Chapterly is an online bookstore and the first full-stack app I built on my own. You can browse books, add them to a cart and check out. I hadn't learned databases yet, so data is kept in memory and in files, which limits what it can do. The point of the project was to learn how a frontend and a backend fit together and how to handle a user's actions from start to finish.",
+    tags: ["Java", "Spring Boot", "Spring Security", "Thymeleaf", "Maven"],
     icon: FaBook,
     githubUrl: "https://github.com/lochana-dahanayake/Chapterly-Bookstore",
     media: [
@@ -239,8 +251,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 16,
-    title: "IMS-185 Inventory Management System",
-    description: "IMS-185 was our group project for the OOP module: a web app for keeping track of stock. You add items with a quantity, price and expiry date, search them, sort them so the ones expiring soonest come first, and get alerts when stock runs low, along with simple reports and an analytics page. There's no database; everything is saved to text files, and the list of recently changed items runs on a stack we wrote ourselves. To try the live demo, sign up first; it starts with some sample stock and resets whenever it restarts.",
+    title: "Inventory Management System",
+    description: "This was our group project for the OOP module: a web app for keeping track of stock. You add items with a quantity, price and expiry date, search them, sort them so the ones expiring soonest come first, and get alerts when stock runs low, along with simple reports and an analytics page. There's no database; everything is saved to text files, and the list of recently changed items runs on a stack we wrote ourselves. To try the live demo, sign up first; it starts with some sample stock and resets whenever it restarts.",
     tags: ["Java", "Servlets", "JSP", "Tomcat", "OOP"],
     icon: FaBoxes,
     githubUrl: "https://github.com/lochana-dahanayake/Inventory-Stock-Management-System",
@@ -252,7 +264,7 @@ export const projectsData: Project[] = [
   {
     id: 3,
     title: "Car Brand Detection API",
-    description: "This was an experiment to see if I could build and deploy a real-time AI service entirely on my own. The biggest challenge by far was training a YOLOv5 model on my personal laptop. With a limited dataset and hardware, the model's accuracy is not high enough for a production environment. However, i did engineering the complete pipeline: training the model, diagnosing its weaknesses, and deploying it as a stable REST API using FastAPI.",
+    description: "An experiment in building and deploying a real-time AI service on my own. I trained a YOLOv5 model to recognise car brands on my laptop, then served it as a REST API with FastAPI. With a small dataset and limited hardware, the model isn't accurate enough for production use, but the whole pipeline works end to end: training the model, finding where it fails, and deploying it as a stable API.",
     tags: ["Python", "FastAPI", "YOLOv5", "PyTorch", "Computer Vision"],
     icon: FaCar,
     githubUrl: "https://github.com/lochana-dahanayake/car-brand-detection-API",
@@ -264,7 +276,7 @@ export const projectsData: Project[] = [
   {
     id: 4,
     title: "AI Diabetes Prediction",
-    description: "I built this during our second-year AIML module as a first try at a full machine learning pipeline. I used a Random Forest model and got around 90% accuracy, but that only came after a lot of data cleaning, preprocessing, and tuning with GridSearchCV. Most of the work was actually on getting the dataset into a usable state before training.",
+    description: "I built this in the second-year AIML module as my first full machine learning pipeline. A Random Forest model reached around 90% accuracy, but only after a lot of data cleaning, preprocessing and tuning with GridSearchCV; most of the work went into getting the dataset into a usable state before training.",
     tags: ["Python", "Machine Learning", "Scikit-learn", "Random Forest"],
     icon: FaHeartbeat,
     githubUrl: "https://github.com/lochana-dahanayake/AI-Diabetes-Prediction",
@@ -275,30 +287,20 @@ export const projectsData: Project[] = [
   {
     id: 5,
     title: "Song Genre Classifier",
-    description: "This project turned out to be a fantastic lesson in the difficulty of machine learning. The goal was to classify songs into 10 genres, but the final model's accuracy topped out around 65%—far from reliable. It frequently confused similar genres like rock and metal. The low performance wasn't a failure, but a discovery: classifying something as subjective as music requires more than standard features. This project taught me more from its shortcomings than any success could have, highlighting the critical importance of feature engineering and the need for deep learning on complex, nuanced data.",
+    description: "The goal was to classify songs into 10 genres. The final model reached about 65% accuracy and often confused similar genres such as rock and metal, so it isn't reliable. Working out why was the useful part: standard audio features don't carry enough to separate genres this subjective, and better results would need stronger feature engineering or a deep learning model.",
     tags: ["Python", "Machine Learning", "Streamlit", "Librosa", "Scikit-learn"],
     icon: FaMusic,
     githubUrl: "https://github.com/lochana-dahanayake/Song-GenreClassifier",
+    privateRepo: true,
     media: [
       { type: 'video', url: 'https://youtube.com/embed/your-video-id', caption: 'A video showing the Streamlit app classifying different songs.' },
       { type: 'image', url: '/projects/genre-1.png', caption: 'The user interface of the genre classification app.' },
     ]
   },
   {
-    id: 8,
-    title: "Phish-Hawk V1",
-    description: "This tool analyzes suspicious emails to spot phishing attempts. A user can upload an email file (.eml, .pdf) or paste its raw text. The application then scans for common red flags. It checks for technical issues like faked sender addresses and misleading links that point to different domains than the sender's. It also uses Apache PDFBox to read and analyze the text inside PDF attachments. The backend is built with Java and Spring Boot, serving a REST API. The frontend is a simple static page using HTML, CSS, and vanilla JavaScript to interact with the API. The main limitation is its reliance on a fixed keyword list, which can incorrectly flag legitimate emails (false positives). The next step is to replace this keyword-based logic with a trained AI model that can understand the context of the email for more accurate threat detection.",
-    tags: ["Java", "Spring Boot", "HTML", "CSS", "JavaScript", "Apache PDFBox", "Security"],
-    icon: FaEnvelopeOpenText,
-    githubUrl: "https://github.com/lochana-dahanayake/Phish-Hawk",
-    media: [
-      { type: 'video', url: 'https://www.youtube.com/embed/7S0rk_1c0Nc', caption: 'Demo showing how Phish-Hawk flags phishing emails.' }
-    ]
-  },
-  {
     id: 9,
     title: "Phish-Hawk V2",
-    description: "This project is the next version of Phish-Hawk, upgrading its core logic from a simple keyword-checker to a smart AI model. While users still upload files or paste text just like in V1, the analysis is now far more intelligent.\nThe biggest change was replacing the old, rigid keyword system that caused false positives. I built a custom deep learning model in Python using PyTorch, training it on over 190,000 real emails. This new \"brain\" can now understand the context of an email, making it much better at spotting real phishing patterns while ignoring legitimate messages.\nTo make this work, I re-architected the project into two parts: the main Java/Spring Boot application and a separate Python microservice (using FastAPI) that serves the AI model. The Java app calls the Python service to get an analysis, showing how different technologies can work together in a modern application. The result is a more accurate and powerful Phish-Hawk that fixes the main limitation of the original version.",
+    description: "Phish-Hawk V2 replaces the keyword checker from the first version with a deep learning model. You still upload a file or paste an email's text, but the analysis now looks at the context of the message rather than a fixed list of words.\nThe keyword rules in V1 flagged too many legitimate emails, so I trained a custom PyTorch model on over 190,000 real emails to recognise phishing patterns instead.\nTo serve the model, I split the project into two parts: the main Java/Spring Boot app, and a separate Python FastAPI service that runs the model. The Java app calls that service for each analysis.",
     tags: ["Java", "Spring Boot", "Python", "FastAPI", "PyTorch", "Microservices", "AI", "Security"],
     icon: FaEnvelopeOpenText,
     githubUrl: "https://github.com/lochana-dahanayake/phish-hawk-v2.git",
@@ -310,11 +312,10 @@ export const projectsData: Project[] = [
   {
     id: 7,
     title: "Lens Lock Metadata Tool",
-    description: "Lens-Lock is a digital privacy tool that scans images for hidden metadata like GPS coordinates and device details. Users can visualize the location on a map and download a sanitized \"safe\" version with the data removed. Built with Java Spring Boot, React, and Tailwind CSS.",
+    description: "Lens Lock is a privacy tool that scans images for hidden metadata such as GPS coordinates and device details. It shows where a photo was taken on a map and lets you download a clean copy with that data removed.",
     tags: ["Java", "Spring Boot", "React", "Tailwind CSS", "Privacy"],
     icon: FaShieldAlt,
     githubUrl: "https://github.com/lochana-dahanayake/lens-lock-metadata-tool",
     media: []
   }
 ];
-

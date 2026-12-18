@@ -17,16 +17,17 @@ const fadeUp = {
 
 const viewport = { once: true, amount: 0.25 } as const;
 
-export default function ScrollRevealSection({ data }: ScrollRevealSectionProps) {
+/* Two exports, not one: Education sits above Projects, and the two personal
+   sections (sports, interests) sit below it so they read as background rather
+   than as the lead (owner's call, 2026-12). */
+export function EducationSection({ data }: ScrollRevealSectionProps) {
   return (
-    <>
-      {/* Education */}
       <section
         id="education"
         className="snap-section relative flex min-h-screen items-center px-6 py-20 sm:px-8 lg:px-10"
       >
         <div className="mx-auto w-full max-w-5xl">
-          <SectionHeading title="Where I've studied" />
+          <SectionHeading title="Education" />
 
           <div className="space-y-4">
             {data.education.map((edu, index) => (
@@ -71,7 +72,12 @@ export default function ScrollRevealSection({ data }: ScrollRevealSectionProps) 
           </div>
         </div>
       </section>
+  );
+}
 
+export function PersonalSections({ data }: ScrollRevealSectionProps) {
+  return (
+    <>
       {/* Sports */}
       <section
         id="sports"
@@ -107,7 +113,7 @@ export default function ScrollRevealSection({ data }: ScrollRevealSectionProps) 
         className="snap-section relative flex min-h-screen items-center px-6 py-20 sm:px-8 lg:px-10"
       >
         <div className="mx-auto w-full max-w-5xl">
-          <SectionHeading title="Away from the screen" />
+          <SectionHeading title="Beyond coursework" />
 
           <motion.p
             className="t-lead mb-6"
@@ -117,21 +123,21 @@ export default function ScrollRevealSection({ data }: ScrollRevealSectionProps) 
             variants={fadeUp}
             transition={{ duration: 0.6 }}
           >
-            Outside of coursework I draw, build small things for the fun of it, and keep
-            wandering into parts of tech that have nothing to do with my degree.
+            Outside of class I build small tools of my own, try out ideas in AI and security,
+            and draw.
           </motion.p>
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               {
-                label: 'Building for fun',
+                label: 'Side projects',
                 value:
-                  'Most of my free time goes into building small tools of my own. Some turn out genuinely useful, others are just silly ideas I wanted to see working. I usually start coding without much of a plan and work the rest out as I go.',
+                  'Most of my free time goes into small tools of my own. Some solve a problem I actually had, like the CourseWeb notifications filter; others are ideas I wanted to see working. I start with a rough version and refine it once it does something useful.',
               },
               {
-                label: 'Exploring tech',
+                label: 'AI and security',
                 value:
-                  'Software engineering is my main focus, but I make time for other areas as well. Recently that has meant small AI and cyber security projects, built to understand how they work rather than to specialise in them.',
+                  'I take on small AI and cyber security projects to understand how these systems work from the inside, rather than to specialise in them yet. Phish-Hawk and the car brand detection API both started this way.',
               },
             ].map((item, index) => (
               <motion.div
