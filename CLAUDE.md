@@ -77,8 +77,16 @@ and its intro paragraph 18px → **20px** (`.t-lead-hero`), because the hero was
 still falling straight from the display to 18px with nothing in between, which
 read as an oversized name over undersized supporting copy. `.t-lead-hero` adds a
 role, not a size — it reuses `--text-h3`. The hero also dropped the
-"Portfolio — 2026" register mark from the top-right corner; only the location
-mark remains.
+"Portfolio — 2026" register mark from the top-right corner.
+
+With the intro line gone (2026-12) the hero briefly had a bottom rail (a
+hairline, a "Currently" line, a live Colombo clock); the owner removed it and
+kept only the **scroll cue** — just the animated line, no "Scroll" label (owner
+found the word on screen looked bad) — at the bottom right (md and up), under the
+nav's Menu button. Don't put a sentence back under the name — every version
+read wrong to the owner. Anything added to the hero must not be a `<p>`:
+`measureHeroMask` in `ContourField` treats the hero's first `<p>` as copy and
+would stretch the keep-out ellipse to wherever that element sits.
 
 Four rules, every one of them a bug that actually shipped:
 
@@ -136,9 +144,14 @@ The look (2026-10, from 21st.dev's *Motion Button*) is a pill whose hover
 `--btn-origin` to cover the control on a symmetric ease, while the label inverts
 to `--btn-on-fill` mid-sweep. It was first a scaled disc, which had to overshoot
 the button so far that it covered it in the first fifth of the transition and
-read as a snap — keep the clip circle sized to the box. `.btn-arrow` adds a
-`.btn-disc` (icon in a small circle) the flood grows out of — used for the hero
-CTAs. `.btn-sm` (nav chrome) opts out of the flood and keeps its quiet hover,
+read as a snap — keep the clip circle sized to the box. `.btn-arrow` (hero
+primary only, with `.btn-lg`) is a solid brass pill with a dark `.btn-disc` at
+its right end; the lighter-brass flood grows from behind the disc and the arrow
+swaps (two stacked copies in `.btn-disc-icon`). The secondary beside it is a
+plain `.btn-outline .btn-lg` with a `.btn-trail` icon. It used to be two
+outlined pills each with a disc, which the owner found "not that premium":
+nothing told the main action apart. Every `.btn` scales to 0.97 on `:active`.
+`.btn-sm` (nav chrome) opts out of the flood and keeps its quiet hover,
 because the nav bar is pinned. Every variant's hover is a colour on the
 pseudo-element, so per-variant hover colour rules must restate
 `color: var(--btn-on-fill)`: `.btn-arrow.btn-primary` tying `.btn:hover` on

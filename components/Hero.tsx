@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, Download } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { PersonalData } from '@/data/personalData';
 import CharacterReveal from '@/components/CharacterReveal';
 
@@ -65,30 +65,50 @@ export default function Hero({ data }: HeroProps) {
 
         {/* No intro line under the name: several versions were tried and the
             owner preferred none (2026-12). The traits say who, About says the
-            rest, so the buttons follow the traits directly. */}
-        <div className="mt-10">
-          <motion.div {...fadeIn(0.82)} className="flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="btn btn-primary btn-arrow group"
-            >
-              <span className="btn-disc" aria-hidden>
-                <ArrowDown size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-y-0.5" />
+            rest. */}
+        {/* From lg up the buttons step down to the right edge (owner's call,
+            2026-12): name and traits hold the left, the CTAs answer them
+            diagonally, and their right edge shares the Menu button's overhang
+            and the scroll cue's, so the right side reads as one column. */}
+        <motion.div
+          {...fadeIn(0.82)}
+          className="mt-10 flex flex-wrap items-center gap-3 lg:-mr-10 lg:mt-20 lg:justify-end xl:-mr-16"
+        >
+          <a href="#projects" className="btn btn-primary btn-lg btn-arrow">
+            See the work
+            <span className="btn-disc" aria-hidden>
+              <span className="btn-disc-icon">
+                <ArrowDown size={17} strokeWidth={2.25} />
+                <ArrowDown size={17} strokeWidth={2.25} />
               </span>
-              See the work
-            </a>
-            <a
-              href={data.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline btn-arrow group"
-            >
-              <span className="btn-disc" aria-hidden>
-                <Download size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-y-0.5" />
-              </span>
-              Download CV
-            </a>
-          </motion.div>
+            </span>
+          </a>
+          <a
+            href={data.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline btn-lg"
+          >
+            Download CV
+            <ArrowUpRight size={17} strokeWidth={2.25} className="btn-trail" aria-hidden />
+          </a>
+        </motion.div>
+      </div>
+
+      {/* Scroll cue, bottom right. It once sat in a rail with a status line
+          and a Colombo clock; the owner kept only the cue (2026-12). Same
+          container and overhang as the nav's Menu button, so its right edge
+          lines up under it at every width. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-8 hidden md:block">
+        <div className="mx-auto flex max-w-6xl justify-end px-6 sm:px-8 lg:px-10">
+          <motion.a
+            {...fadeIn(1.05)}
+            href="#about"
+            aria-label="Scroll to About"
+            className="pointer-events-auto flex px-3 py-1 lg:-mr-10 xl:-mr-16"
+          >
+            <span className="scroll-cue-line" aria-hidden />
+          </motion.a>
         </div>
       </div>
     </section>
