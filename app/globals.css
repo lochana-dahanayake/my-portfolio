@@ -326,7 +326,7 @@ img { display: block; max-width: 100%; }
     border-radius: var(--radius-lg);
   }
 
-  /* Content panels on the scrolling page (education, sports, hobbies, project
+  /* Content panels on the scrolling page (education, sports, project
      cards) let the contour map show through faintly — owner's ask. Kept at
      74% so the text still sits on near-solid ground; the map is also only
      drawn at SECTION_MASK_FLOOR strength behind these sections (contour-field/

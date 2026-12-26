@@ -23,10 +23,6 @@ export interface PersonalData {
     duration: string;
     years?: string;
   }[];
-  art: {
-    mediums: string[];
-    achievements: string;
-  };
   clubs: {
     name: string;
     organization: string;
@@ -39,12 +35,6 @@ export interface PersonalData {
     url: string;
     icon: string;
   }[];
-}
-
-export interface ArtPiece {
-  id: number;
-  title: string;
-  imageUrl: string;
 }
 
 export interface ProjectMedia {
@@ -110,10 +100,6 @@ export const personalData: PersonalData = {
       years: "2014 - 2019"
     }
   ],
-  art: {
-    mediums: ["Pencil Arts", "Pastels"],
-    achievements: "I draw in pencil and pastels, and won several art competitions at school."
-  },
   clubs: [],
   socialLinks: [
     {
@@ -133,24 +119,6 @@ export const personalData: PersonalData = {
     }
   ]
 };
-
-export const artData: ArtPiece[] = [
-  {
-    id: 1,
-    title: "Pencil Sketch on Paper",
-    imageUrl: "/art/piece1.jpeg"
-  },
-  {
-    id: 2,
-    title: "Digital Abstract Art",
-    imageUrl: "/art/piece2.png"
-  },
-  {
-    id: 3,
-    title: "Pastel Landscape",
-    imageUrl: "/art/piece3.jpeg"
-  }
-];
 
 export const projectsData: Project[] = [
   {

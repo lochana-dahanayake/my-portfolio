@@ -45,7 +45,6 @@ const BLEND_FRACTION = 0.4;
    half that route's content column in px. */
 const ROUTE_MASKS: Array<{ matches: (pathname: string) => boolean; halfWidth: number }> = [
   { matches: (p) => p.startsWith('/projects/'), halfWidth: 448 },
-  { matches: (p) => p === '/gallery', halfWidth: 576 },
 ];
 
 const FALLBACK_ROUTE_MASK = 512;
@@ -318,8 +317,8 @@ export default function ContourField() {
     const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 
     const computeMask = (scrollY: number) => {
-      // A route with none of the scrolling sections in it (/gallery,
-      // /projects/[id]). Keyed off the measured DOM rather than the pathname
+      // A route with none of the scrolling sections in it
+      // (/projects/[id]). Keyed off the measured DOM rather than the pathname
       // so the two can't disagree mid-navigation.
       if (!hasSections) {
         mask.cx = 0.5;

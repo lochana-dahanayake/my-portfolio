@@ -2,7 +2,7 @@
 
 Next.js 14 App Router + TypeScript + Tailwind, deployed on Vercel. One scrolling
 page (`components/HomePage.tsx`, a client component; `app/page.tsx` is a thin
-server wrapper that fetches GitHub stats) with seven full-screen sections, plus `/gallery` and
+server wrapper that fetches GitHub stats) with six full-screen sections, plus
 `/projects/[id]` routes. All content lives in `data/personalData.ts` — no CMS.
 
 ## Swapping the theme
@@ -174,9 +174,10 @@ against `SECTION_IDS`.
 - **This is the professional version** (2026-12, for internship applications).
   A casual copy from before that pass lives in `D:\Doc\Other Projects\Personal web(old)`
   and shares this repo's git remote. Section order is Home → About → Education →
-  Projects → Sports → Interests (`hobbies`, heading "Beyond coursework") → Contact:
-  the personal sections sit *below* Projects on purpose so they don't lead.
-  `ScrollRevealSection.tsx` exports `EducationSection` and `PersonalSections`
+  Projects → Sports → Contact: Sports sits *below* Projects on purpose so it doesn't
+  lead. An Interests section (`hobbies`: art, side projects) and the `/gallery` page were removed 2026-12
+  because the About paragraph already covers side projects; don't add them back.
+  `ScrollRevealSection.tsx` exports `EducationSection` and `SportsSection`
   separately for that reason. Headings are plain nouns ("About", "Education",
   "Projects", "Contact"); the owner chose not to show his GPA and not to use a
   photo (doesn't fit the aesthetic). Not a CV: no "open to internships" or
@@ -296,7 +297,7 @@ against `SECTION_IDS`.
   The two ids are a separate, older opt-out and are still there; they belong in
   `personalData.ts` as a field. Adding a project with no media is now safe.
 - **Only the home page is meant to appear in search results** (owner's call,
-  2026-10). Case studies and `/gallery` carry `robots: noindex, follow` and are
+  2026-10). Case studies carry `robots: noindex, follow` and are
   left out of `app/sitemap.ts`; a name search was landing on `/projects/3`
   instead of the home page. They still get their own titles and descriptions.
   `CharacterReveal` renders an `.sr-only` plain copy of its text because its

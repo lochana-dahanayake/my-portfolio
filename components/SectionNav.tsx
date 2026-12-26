@@ -8,8 +8,7 @@ const sections = [
   { id: SECTION_IDS[2], label: 'Education' },
   { id: SECTION_IDS[3], label: 'Projects' },
   { id: SECTION_IDS[4], label: 'Sports' },
-  { id: SECTION_IDS[5], label: 'Interests' },
-  { id: SECTION_IDS[6], label: 'Contact' },
+  { id: SECTION_IDS[5], label: 'Contact' },
 ];
 
 export default function SectionNav() {

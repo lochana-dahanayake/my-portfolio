@@ -54,7 +54,6 @@ export const SECTION_MASK_FLOOR: Record<string, number> = {
   about: 0.06,
   education: 0.7,
   sports: 0.7,
-  hobbies: 0.7,
   projects: 0.7,
   connect: 0.06,
 };
@@ -76,7 +75,6 @@ export const SECTION_MASK_HALF_WIDTH_PX: Record<string, number> = {
   about: 512,
   education: 512,
   sports: 512,
-  hobbies: 512,
   projects: 576,
   connect: 512,
 };

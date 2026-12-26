@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { IconType } from 'react-icons';
 import Hero from '@/components/Hero';
 import AboutMe from '@/components/AboutMe';
-import { EducationSection, PersonalSections } from '@/components/ScrollRevealSection';
+import { EducationSection, SportsSection } from '@/components/ScrollRevealSection';
 import SocialLinks from '@/components/SocialLinks';
 import ProjectModal from '@/components/ProjectModal';
 import SectionHeading from '@/components/SectionHeading';
@@ -138,7 +138,7 @@ export default function HomePage({ github }: { github: GitHubStats }) {
         </div>
       </section>
 
-      <PersonalSections data={personalData} />
+      <SportsSection data={personalData} />
 
       <SocialLinks links={personalData.socialLinks} cvUrl={personalData.cvUrl} />
 

@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   // Only shown in search results and link previews, not on the page itself.
   description: "Software engineering undergraduate at SLIIT, Sri Lanka. Full-stack projects, with source code and walkthroughs of each.",
   // Tells Google the .me address is the real one. The home page is a client component and
-  // can't export metadata, so the default lives here; /gallery and /projects/[id] override it.
+  // can't export metadata, so the default lives here; /projects/[id] overrides it.
   alternates: { canonical: "/" },
   // Google Search Console ownership checks — remove one only if its property is deleted there.
   // The first is the old lochd-my-portfolio.vercel.app property, which must stay verified

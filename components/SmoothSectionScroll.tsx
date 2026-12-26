@@ -307,7 +307,7 @@ export default function SmoothSectionScroll() {
       if (!id) return;
       const target = document.getElementById(id);
       if (!target) {
-        // The section doesn't exist on this page (a case study, /gallery) — a bare
+        // The section doesn't exist on this page (a case study) — a bare
         // "#id" href would otherwise just tack the hash onto the current URL,
         // stranding the visitor here and leaving a bogus history entry that makes
         // the back button useless. Send them to the actual section on the home page.

@@ -12,9 +12,7 @@ const sideMenuItems = [
   { name: 'Education', href: '#education', id: 'education' },
   { name: 'Projects', href: '#projects', id: 'projects' },
   { name: 'Sports', href: '#sports', id: 'sports' },
-  { name: 'Interests', href: '#hobbies', id: 'hobbies' },
   { name: 'Contact', href: '#connect', id: 'connect' },
-  { name: 'Gallery', href: '/gallery', id: null },
 ];
 
 export default function Navigation() {

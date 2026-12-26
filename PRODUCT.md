@@ -24,7 +24,7 @@ Not a design portfolio, not a resume PDF, not a template-derived personal site. 
 
 ## Operating Context
 
-- One scrolling page (`app/page.tsx`) built from seven full-screen sections (Hero, About, Education, Sports/Art/Clubs-style personal facets, Projects, Contact — exact ids fixed in `hooks/useActiveSection.ts`), plus a `/gallery` route and `/projects/[id]` detail routes.
+- One scrolling page (`app/page.tsx`) built from six full-screen sections (Hero, About, Education, Projects, Sports, Contact — exact ids fixed in `hooks/useActiveSection.ts`), plus `/projects/[id]` detail routes.
 - All content is static, sourced from `data/personalData.ts` — no CMS, no backend.
 - Custom scroll system (`SmoothSectionScroll.tsx`): eased rAF section-to-section scroll on desktop/non-reduced-motion, falling back to native CSS scroll-snap on touch and `prefers-reduced-motion`.
 - Real evidence per project is uneven: some projects have full YouTube walkthrough embeds, some have a screenshot or two, some (`Lens Lock`) have no media at all yet.
@@ -44,8 +44,7 @@ Name: Lochana Kavindu Dahanayake. No existing logo/wordmark system beyond typogr
 
 ## Evidence on Hand
 
-- `data/personalData.ts`: real bio, education history, sports/art/club history, 9 real projects with real GitHub links and real YouTube demo embeds (a few projects have screenshots at `/public/projects/*`, `Lens Lock` has none).
-- `/public/art/*`: three real art pieces (pencil sketch, digital abstract, pastel landscape) used in the gallery.
+- `data/personalData.ts`: real bio, education history, sports/club history, 9 real projects with real GitHub links and real YouTube demo embeds (a few projects have screenshots at `/public/projects/*`, `Lens Lock` has none).
 - No testimonials, press, or third-party proof exist and none should be fabricated.
 - Real social links: GitHub, LinkedIn, Instagram.
 
