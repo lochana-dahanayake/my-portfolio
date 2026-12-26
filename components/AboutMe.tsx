@@ -102,7 +102,7 @@ export default function AboutMe({ data, github }: AboutMeProps) {
                   {/* Bars are relative to the top language, as on the profile card. */}
                   <span className="h-1.5 overflow-hidden rounded-full bg-neutral-800" aria-hidden>
                     <span
-                      className="block h-full rounded-full bg-accent"
+                      className="block h-full min-w-[3px] rounded-full bg-accent"
                       style={{ width: `${(lang.percent / topLanguage) * 100}%` }}
                     />
                   </span>

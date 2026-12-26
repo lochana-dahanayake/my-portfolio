@@ -32,16 +32,17 @@ export interface GitHubStats {
   live: boolean;
 }
 
-/* Read off the profile cards on 2026-12-26. Shown only if a live read fails. */
+/* Read off the profile cards on 2026-12-27. Shown only if a live read fails. */
 export const GITHUB_SNAPSHOT: GitHubStats = {
   publicRepos: 30,
-  contributions: 1623,
+  contributions: 1625,
   languages: [
     { name: 'JavaScript', percent: 33.6 },
     { name: 'TypeScript', percent: 31.9 },
     { name: 'Java', percent: 18.8 },
     { name: 'Python', percent: 11.8 },
     { name: 'C#', percent: 3.6 },
+    { name: 'Dart', percent: 0.4 },
   ],
   live: false,
 };
