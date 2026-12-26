@@ -94,7 +94,7 @@ export default function AboutMe({ data, github }: AboutMeProps) {
           </div>
 
           <div className="col-span-2 border-t border-line p-5 sm:p-6 lg:col-span-1 lg:border-l lg:border-t-0">
-            <p className="t-meta">Languages across public repositories</p>
+            <p className="t-meta">Languages across all repositories</p>
             <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {github.languages.map((lang) => (
                 <li key={lang.name} className="grid grid-cols-[6.5rem_1fr_3.25rem] items-center gap-3">

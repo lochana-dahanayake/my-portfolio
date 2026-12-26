@@ -19,7 +19,7 @@ const REVALIDATE_SECONDS = 60 * 60 * 6;
 
 export interface LanguageShare {
   name: string;
-  /** Share across public repositories, 0–100, as the profile card shows it. */
+  /** Share across all repositories (private included), 0–100, as the profile card shows it. */
   percent: number;
 }
 
@@ -32,16 +32,16 @@ export interface GitHubStats {
   live: boolean;
 }
 
-/* Read off the profile cards on 2026-12-18. Shown only if a live read fails. */
+/* Read off the profile cards on 2026-12-26. Shown only if a live read fails. */
 export const GITHUB_SNAPSHOT: GitHubStats = {
   publicRepos: 30,
-  contributions: 1545,
+  contributions: 1623,
   languages: [
-    { name: 'JavaScript', percent: 35.8 },
-    { name: 'TypeScript', percent: 27.2 },
-    { name: 'Java', percent: 22.0 },
-    { name: 'Python', percent: 10.3 },
-    { name: 'C#', percent: 4.2 },
+    { name: 'JavaScript', percent: 33.6 },
+    { name: 'TypeScript', percent: 31.9 },
+    { name: 'Java', percent: 18.8 },
+    { name: 'Python', percent: 11.8 },
+    { name: 'C#', percent: 3.6 },
   ],
   live: false,
 };
