@@ -175,7 +175,8 @@ export const projectsData: Project[] = [
     tags: ["AI Agents", "Gemini", "C#", ".NET", "React", "Flutter", "PostgreSQL"],
     icon: FaHospital,
     githubUrl: "https://github.com/lochana-dahanayake/carelanka",
-    liveUrl: "https://carelanka.vercel.app",
+    // The API, not the website: it shows Render's loading page while it wakes, then redirects to carelanka.vercel.app.
+    liveUrl: "https://carelanka-api.onrender.com",
     media: [
       { type: 'video', url: 'https://www.youtube.com/embed/O3VtEQj4WMc', caption: 'Walkthrough of CareLanka across the staff website and the phone app.' },
     ]
