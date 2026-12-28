@@ -266,10 +266,11 @@ export const projectsData: Project[] = [
   {
     id: 9,
     title: "Phish-Hawk",
-    description: "Phish-Hawk checks a suspicious email and shows whether it is phishing. You paste the email or upload the file, and it highlights the exact words, sender details and links that give it away, explains each one, and says what to do next, even if you have already clicked.\nThe first version compared emails with a list of keywords and flagged too many normal ones. Now a fine-tuned language model judges the wording, and separate checks look at who really sent the email, where the links go and what is attached. Wording alone can only make an email \"suspicious\"; it takes a second reason to call it phishing. It can still be wrong, and false alarms on genuine account notices are its weakest point.\nThe web app is Java and Spring Boot, and the detection runs in a separate Python service.",
+    description: "Phish-Hawk checks a suspicious email and shows whether it is phishing. You paste the email or upload the file, and it highlights the exact words, sender details and links that give it away, explains each one, and says what to do next, even if you have already clicked.\nThe first version compared emails with a list of keywords and flagged too many normal ones. Now a fine-tuned language model judges the wording, and separate checks look at who really sent the email, where the links go and what is attached. Wording alone can only make an email \"suspicious\"; it takes a second reason to call it phishing. It can still be wrong, and false alarms on genuine account notices are its weakest point.\nThe web app is Java and Spring Boot, and the detection runs in a separate Python service. Emails you check are not stored. The live app sleeps when nobody is using it, so the first visit can take a minute or so to load.",
     tags: ["Java", "Spring Boot", "Python", "FastAPI", "ONNX", "Machine Learning", "Security"],
     icon: FaEnvelopeOpenText,
     githubUrl: "https://github.com/lochana-dahanayake/phish-hawk",
+    liveUrl: "https://phish-hawk.onrender.com",
     media: [
       { type: 'video', url: 'https://www.youtube.com/embed/uaUeToIQUls', caption: 'Walkthrough: checking a fake PayPal notice, a payroll scam and a genuine password reset.' },
     ]
