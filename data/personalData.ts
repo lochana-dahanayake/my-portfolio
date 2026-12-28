@@ -265,14 +265,13 @@ export const projectsData: Project[] = [
   },
   {
     id: 9,
-    title: "Phish-Hawk V2",
-    description: "Phish-Hawk V2 replaces the keyword checker from the first version with a deep learning model. You still upload a file or paste an email's text, but the analysis now looks at the context of the message rather than a fixed list of words.\nThe keyword rules in V1 flagged too many legitimate emails, so I trained a custom PyTorch model on over 190,000 real emails to recognise phishing patterns instead.\nTo serve the model, I split the project into two parts: the main Java/Spring Boot app, and a separate Python FastAPI service that runs the model. The Java app calls that service for each analysis.",
-    tags: ["Java", "Spring Boot", "Python", "FastAPI", "PyTorch", "Microservices", "AI", "Security"],
+    title: "Phish-Hawk",
+    description: "Phish-Hawk checks a suspicious email and shows whether it is phishing. You paste the email or upload the file, and it highlights the exact words, sender details and links that give it away, explains each one, and says what to do next, even if you have already clicked.\nThe first version compared emails with a list of keywords and flagged too many normal ones. Now a fine-tuned language model judges the wording, and separate checks look at who really sent the email, where the links go and what is attached. Wording alone can only make an email \"suspicious\"; it takes a second reason to call it phishing. It can still be wrong, and false alarms on genuine account notices are its weakest point.\nThe web app is Java and Spring Boot, and the detection runs in a separate Python service.",
+    tags: ["Java", "Spring Boot", "Python", "FastAPI", "ONNX", "Machine Learning", "Security"],
     icon: FaEnvelopeOpenText,
-    githubUrl: "https://github.com/lochana-dahanayake/phish-hawk-v2.git",
-    additionalGithubUrls: ["https://github.com/lochana-dahanayake/phish-hawk-AI"],
+    githubUrl: "https://github.com/lochana-dahanayake/phish-hawk",
     media: [
-      { type: 'video', url: 'https://www.youtube.com/embed/ATui4X2aVi4', caption: 'YouTube demo for Phish-Hawk V2' }
+      { type: 'video', url: 'https://www.youtube.com/embed/uaUeToIQUls', caption: 'Walkthrough: checking a fake PayPal notice, a payroll scam and a genuine password reset.' },
     ]
   },
   {
