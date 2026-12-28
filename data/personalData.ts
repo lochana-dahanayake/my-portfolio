@@ -278,10 +278,13 @@ export const projectsData: Project[] = [
   {
     id: 7,
     title: "Lens Lock Metadata Tool",
-    description: "Lens Lock is a privacy tool that scans images for hidden metadata such as GPS coordinates and device details. It shows where a photo was taken on a map and lets you download a clean copy with that data removed.",
+    description: "Lens Lock shows what a photo gives away before you share it. It reads the hidden data in the file, such as the GPS position, the date, the camera and its serial number, rates the risk, and shows where the photo was taken on a map with the address and the weather at that moment. It also finds things photo viewers don't show, like old previews and data added after the end of the image. You can then download a clean copy with all of that removed and, for JPEG, PNG and WebP, no loss of quality. The live app sleeps when nobody is using it, so the first visit can take about a minute to load.",
     tags: ["Java", "Spring Boot", "React", "Tailwind CSS", "Privacy"],
     icon: FaShieldAlt,
     githubUrl: "https://github.com/lochana-dahanayake/lens-lock-metadata-tool",
-    media: []
+    liveUrl: "https://lens-lock.onrender.com",
+    media: [
+      { type: 'video', url: 'https://www.youtube.com/embed/ivDIIbmsv9Q', caption: 'Walkthrough: reading the hidden data in a photo, finding its location on a map and making a clean copy.' },
+    ]
   }
 ];

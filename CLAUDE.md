@@ -292,7 +292,7 @@ against `SECTION_IDS`.
   first choice and is deprecated in favour of Video.js 10 — don't reintroduce it.
 - **Whether a project offers a case study is derived from its media**, in
   `ProjectModal.tsx` — `project.media.length > 0`. It used to be a hardcoded
-  `id !== 5 && id !== 6`, which didn't know about Lens Lock (id 7, `media: []`)
+  `id !== 5 && id !== 6`, which didn't know about Lens Lock (id 7, then `media: []`)
   and so linked to a page with a heading, a repo button and nothing under them.
   The two ids are a separate, older opt-out and are still there; they belong in
   `personalData.ts` as a field. Adding a project with no media is now safe.
