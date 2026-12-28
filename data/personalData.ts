@@ -97,7 +97,7 @@ export const personalData: PersonalData = {
       name: "Cricket",
       achievements: "Played for the Under-13 A team and Under-15 C Team over a five-year period. Participating in numerous school cricket tournaments was a great experience in learning about teamwork, sportsmanship and sports skills.",
       duration: "5 years",
-      years: "2014 - 2019"
+      years: "2015 - 2019"
     }
   ],
   clubs: [],
