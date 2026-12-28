@@ -272,7 +272,7 @@ export const projectsData: Project[] = [
     githubUrl: "https://github.com/lochana-dahanayake/phish-hawk",
     liveUrl: "https://phish-hawk.onrender.com",
     media: [
-      { type: 'video', url: 'https://www.youtube.com/embed/uaUeToIQUls', caption: 'Walkthrough: checking a fake PayPal notice, a payroll scam and a genuine password reset.' },
+      { type: 'video', url: 'https://www.youtube.com/embed/qqxVkaZNigw', caption: 'Walkthrough: pasting a fake PayPal email, then uploading a normal password reset as a file.' },
     ]
   },
   {
