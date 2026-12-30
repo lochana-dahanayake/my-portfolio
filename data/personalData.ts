@@ -104,7 +104,7 @@ export const personalData: PersonalData = {
   socialLinks: [
     {
       platform: "Email",
-      url: "mailto:loch214@gmail.com",
+      url: "mailto:lochdaha@gmail.com",
       icon: "mail"
     },
     {
