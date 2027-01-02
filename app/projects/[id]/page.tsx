@@ -88,14 +88,16 @@ export default function ProjectCaseStudyPage({ params }: ProjectCaseStudyProps) 
             ))}
           </div>
           <div className="flex flex-wrap gap-3">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary w-fit"
-            >
-              View source on GitHub →
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary w-fit"
+              >
+                View source on GitHub →
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

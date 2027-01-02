@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons';
-import { FaBook, FaCar, FaHeartbeat, FaMusic, FaChalkboardTeacher, FaSearch, FaShieldAlt, FaEnvelopeOpenText, FaHospital, FaSitemap, FaLayerGroup, FaBookOpen, FaBell, FaClipboardList, FaBoxes } from 'react-icons/fa';
+import { FaBook, FaCar, FaHeartbeat, FaMusic, FaChalkboardTeacher, FaSearch, FaShieldAlt, FaEnvelopeOpenText, FaHospital, FaSitemap, FaLayerGroup, FaBookOpen, FaBell, FaClipboardList, FaBoxes, FaTools, FaTasks, FaMobileAlt, FaGamepad } from 'react-icons/fa';
 export interface PersonalData {
   name: string;
   title: string;
@@ -49,7 +49,8 @@ export interface Project {
   description: string;
   tags: string[];
   icon: IconType;
-  githubUrl: string;
+  /** Leave out when the source should not be linked; the button is then hidden. */
+  githubUrl?: string;
   additionalGithubUrls?: string[];
   /** The repo is private, so it 404s for visitors: the modal says so instead of linking. */
   privateRepo?: boolean;
@@ -121,6 +122,26 @@ export const personalData: PersonalData = {
 };
 
 export const projectsData: Project[] = [
+  {
+    id: 17,
+    title: "LankaAuto",
+    description: "LankaAuto is a web app for an auto spare parts shop, with a public catalogue for customers and a separate area for staff. Customers who don't know the part number can describe the part or the vehicle to an AI assistant. The assistant uses RAG (retrieval-augmented generation) over the parts catalogue, so it searches by part number and by meaning first, and then answers only from the parts it found. Staff can use the same search to look up a part quickly while a customer is waiting. Nothing is sold online, and the project is still in development.",
+    tags: ["TypeScript", "React", "Node.js", "PostgreSQL", "RAG", "AI Agents"],
+    icon: FaTools,
+    githubUrl: "https://github.com/lochana-dahanayake/LankaAuto",
+    liveUrl: "https://lankaauto-frontend.vercel.app",
+    media: []
+  },
+  {
+    id: 18,
+    title: "My-Notion",
+    description: "My-Notion is a personal workspace for managing daily work, with tasks, events, a timetable and files in one place. Studying is also a main part of it, so there is an AI chat that can answer questions from the uploaded study materials. The chat runs on a few free models, including Gemini and GPT-OSS, and the model can be changed at any time. The main idea comes from Notion, but it's a different app, from the UI to how everything works. It was built for personal use with React, Node.js and MongoDB, so that any feature can be added or customised when it's needed.",
+    tags: ["TypeScript", "React", "Node.js", "MongoDB", "Gemini", "GPT-OSS"],
+    icon: FaTasks,
+    githubUrl: "https://github.com/lochana-dahanayake/My-Notion",
+    liveUrl: "https://my-notion-pearl.vercel.app",
+    media: []
+  },
   {
     id: 13,
     title: "Story-sim",
@@ -217,6 +238,15 @@ export const projectsData: Project[] = [
     ]
   },
   {
+    id: 19,
+    title: "Learn Mate Mobile",
+    description: "This is the mobile version of the Learn Mate System, made as a group project. The idea is the same, with separate dashboards for students, teachers and admins, but it was built again as a phone app and some of the features were improved along the way.",
+    tags: ["React Native", "Expo", "Node.js", "MongoDB"],
+    icon: FaMobileAlt,
+    githubUrl: "https://github.com/lochana-dahanayake/LearnMate-WMT",
+    media: []
+  },
+  {
     id: 16,
     title: "Inventory Management System",
     description: "This was our group project for the OOP module: a web app for keeping track of stock. You add items with a quantity, price and expiry date, search them, sort them so the ones expiring soonest come first, and get alerts when stock runs low, along with simple reports and an analytics page. There's no database; everything is saved to text files, and the list of recently changed items runs on a stack we wrote ourselves. To try the live demo, sign up first; it starts with some sample stock and resets whenever it restarts.",
@@ -287,5 +317,15 @@ export const projectsData: Project[] = [
     media: [
       { type: 'video', url: 'https://www.youtube.com/embed/ivDIIbmsv9Q', caption: 'Walkthrough: reading the hidden data in a photo, finding its location on a map and making a clean copy.' },
     ]
+  },
+  {
+    id: 20,
+    title: "Cow Simulator",
+    description: "A 3D browser game where you play as a cow, walk around the field, bother the neighbours and see what happens. It runs on Three.js, and the cow, the world and the sounds are all created by code instead of ready-made files. Only a fun project made in free time to try out an idea, not something meant to be shared or improved, and it's 100% AI generated.",
+    tags: ["TypeScript", "Next.js", "Three.js", "AI Generated"],
+    icon: FaGamepad,
+    githubUrl: "https://github.com/lochana-dahanayake/cow-simulator",
+    liveUrl: "https://cow-app-xi.vercel.app",
+    media: []
   }
 ];

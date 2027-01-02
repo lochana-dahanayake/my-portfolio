@@ -51,10 +51,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   useScrollLock(true);
 
   const repoLinks = [
-    {
-      label: formatRepoLabel(project.githubUrl, 'Main repository'),
-      url: project.githubUrl,
-    },
+    ...(project.githubUrl
+      ? [{ label: formatRepoLabel(project.githubUrl, 'Main repository'), url: project.githubUrl }]
+      : []),
     ...(project.additionalGithubUrls?.map((url, index) => ({
       label: formatRepoLabel(url, `Additional repository ${index + 1}`),
       url,
@@ -198,7 +197,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
                 )}
               </div>
-            ) : (
+            ) : project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -207,7 +206,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               >
                 View source
               </a>
-            )}
+            ) : null}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
